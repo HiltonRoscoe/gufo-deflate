@@ -1,0 +1,27 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#zlib-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/deflate#> ;
+    dc:title "gUFO-DEFLATE zlib examples"@en ;
+    rdfs:comment """
+        The RFC 1950 publication defines the zlib language.
+        The example stream carries the example deflate data set and is not that data set.
+    """@en .
+
+deflate:rfc1950 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "RFC 1950"@en ;
+    rdfs:comment "The Informational publication of May 1996, ZLIB Compressed Data Format Specification version 3.3. An object. It defines the zlib language and is not that language."@en ;
+    markup:defines deflate:zlibLanguage .
+
+deflate:zlibLanguage a deflate:ZlibFormat ;
+    rdfs:label "zlib"@en ;
+    rdfs:comment "The formal language defined by RFC 1950. Method 8 uses the deflate language. The stream is not a subclass of a deflate data set."@en ;
+    deflate:usesMethod deflate:deflateLanguage .
+
+deflate:exampleZlib a deflate:ZlibStream ;
+    rdfs:label "example zlib stream"@en ;
+    deflate:hasCompressedData deflate:exampleDataSet .

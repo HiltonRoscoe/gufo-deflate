@@ -1,0 +1,15 @@
+FILE references/rfc1950.html
+SECTIONS
+document		document
+PRODUCTIONS
+PROVISIONS
+FILE references/rfc1951.html
+SECTIONS
+document		document
+PRODUCTIONS
+PROVISIONS
+FILE references/rfc1952.html
+SECTIONS
+document		document
+PRODUCTIONS
+PROVISIONS

@@ -1,0 +1,165 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. Modeled edition of this module:
+# DEFLATE Compressed Data Format Specification version 1.3, May 1996 (RFC 1951).
+#
+# Spine imports, and no others: http://purl.org/nemo/gufo# and
+# https://hiltonroscoe.com/ns/gufo/markup# . This module owl:imports the spine.
+# It does not owl:imports zlib, gzip, PNG, or a Huffman or LZ77 ontology.
+#
+# Huffman, September 1952. T4 citation. No ontology. Individual in
+# ontology/references.ttl. Code lengths stay recorded.
+# Ziv and Lempel, IEEE Transactions on Information Theory, Vol. 23, No. 3.
+# T4 citation. No ontology. The match distance stays recorded.
+# Schwartz and Kallick, Comm. ACM, March 1964. T4 citation.
+# Hirschberg and Lelewer, Comm. ACM, April 1990. T4 citation.
+# ZLIB documentation and GZIP documentation named by the references section.
+# T2. The bibliographic strings are not "version 3.3, May 1996" or
+# "version 4.3, May 1996". Citation records, not imports. See references.ttl.
+#
+# T5, DeflateFormat. No owner axiom is false of this class. markup:FormalLanguage
+# is the rule-set a publication defines, an abstract individual, and the
+# publication is a different individual. The deflate format is that kind of rule-set.
+# T5, DataSet and Block. This owner axiom is false of a subclass of
+# markup:FormalLanguage: a formal language is an abstract individual disjoint
+# with gufo:Object. A data set and a block are concrete sequences of bits.
+# They are functional complexes. They are not the language.
+# T5, StoredBlock, FixedHuffmanBlock, DynamicHuffmanBlock. No owner axiom is
+# false of deflate:Block. Each is a block. The bit tables that distinguish
+# them are recorded.
+# T5, FinalBlock. No owner axiom is false of deflate:Block. Being the last
+# block is a role of a block in a data set.
+# Reserved BTYPE is a constraint, not a fourth block kind.
+
+<https://hiltonroscoe.com/ns/gufo/deflate#deflate> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/deflate#> ;
+    dc:title "gUFO-DEFLATE block format"@en ;
+    rdfs:comment """
+        Phase 2. RFC 1951. The language is the rule-set. A data set is a
+        sequence of blocks. A block is a functional complex. Bit packing,
+        Huffman lengths, and length and distance tables are recorded.
+        Particular, then stereotype, is named on each class below.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# T5 narrowing of markup:FormalLanguage. No owner axiom is false of this class.
+deflate:DeflateFormat a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "deflate format"@en ;
+    skos:definition "The formal language whose rule-set is the lossless block format of RFC 1951. One individual is that language. The publication that states it is a different individual."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A specification language subclasses markup:FormalLanguage. The publication that defines it is a markup:NormativePublication, and this class is disjoint with that publication. A concrete block sequence is not this class."@en ;
+    cov:clauseNumber "1951-2" ;
+    owl:disjointWith deflate:DataSet , deflate:ZlibFormat , deflate:GzipFormat , markup:NormativePublication .
+
+# Particular: object. Stereotype: gufo:Kind.
+deflate:DataSet a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty deflate:hasBlock ;
+        owl:onClass deflate:FinalBlock ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "deflate data set"@en ;
+    skos:definition "A sequence of deflate blocks that ends at exactly one block whose final bit is set. The sequence is a concrete individual. The language that governs it is a different individual."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex. A data set is not a zlib stream and not a gzip member."@en ;
+    cov:clauseNumber "1951-2" ;
+    owl:disjointWith deflate:Block , deflate:ZlibStream , deflate:GzipMember , deflate:GzipFile .
+
+# Particular: object. Stereotype: gufo:Kind.
+# Not a subclass of markup:FormalLanguage. The owner axiom that is false is named above.
+deflate:Block a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "deflate block"@en ;
+    skos:definition "One block of a deflate data set. It begins with a final bit and a two-bit type. The type is stored, fixed Huffman, or dynamic Huffman."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex. Length and distance tables are recorded under clause 1951-3.2.5. A reserved type is a violation, not a block."@en ;
+    cov:clauseNumber "1951-3.2.3" ;
+    owl:disjointWith deflate:ReservedBlockTypeViolation .
+
+# Particular: object. Stereotype: gufo:SubKind.
+# T5 narrowing of deflate:Block. No owner axiom is false of this class.
+deflate:StoredBlock a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf deflate:Block ;
+    rdfs:label "stored block"@en ;
+    skos:definition "A deflate block whose type bits say the payload is stored without Huffman coding."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The length, its complement, and the byte boundary are recorded under clause 1951-3.2.4."@en ;
+    cov:clauseNumber "1951-3.2.3" ;
+    owl:disjointWith deflate:FixedHuffmanBlock , deflate:DynamicHuffmanBlock .
+
+# Particular: object. Stereotype: gufo:SubKind.
+deflate:FixedHuffmanBlock a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf deflate:Block ;
+    rdfs:label "fixed Huffman block"@en ;
+    skos:definition "A deflate block whose literal, length, and distance codes use the format's fixed code lengths."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The fixed code-length table is recorded under clause 1951-3.2.6."@en ;
+    cov:clauseNumber "1951-3.2.3" ;
+    owl:disjointWith deflate:DynamicHuffmanBlock .
+
+# Particular: object. Stereotype: gufo:SubKind.
+deflate:DynamicHuffmanBlock a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf deflate:Block ;
+    rdfs:label "dynamic Huffman block"@en ;
+    skos:definition "A deflate block whose literal, length, and distance codes are carried in the block itself."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The code-length header counts are recorded under clause 1951-3.2.7."@en ;
+    cov:clauseNumber "1951-3.2.3" .
+
+# Particular: object. Stereotype: gufo:Role.
+# T5 narrowing of deflate:Block. No owner axiom is false of this class.
+deflate:FinalBlock a owl:Class , gufo:Role ;
+    rdfs:subClassOf deflate:Block ;
+    rdfs:label "final block"@en ;
+    skos:definition "A deflate block in its role as the last block of a data set, the block whose final bit is set."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role. A block is final only as the end of a data set. A data set has exactly one such block."@en ;
+    cov:clauseNumber "1951-3.2.3" .
+
+deflate:hasBlock a owl:ObjectProperty ;
+    rdfs:label "has block"@en ;
+    skos:definition "Relates a deflate data set to a block of that data set."@en ;
+    rdfs:domain deflate:DataSet ;
+    rdfs:range deflate:Block .
+
+# Used by the zlib and gzip modules. Declared here so the range is the deflate data set.
+deflate:hasCompressedData a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has compressed data"@en ;
+    skos:definition "Relates a zlib stream or a gzip member to the one deflate data set that is its compressed payload."@en ;
+    rdfs:range deflate:DataSet .
+
+deflate:usesMethod a owl:ObjectProperty ;
+    rdfs:label "uses method"@en ;
+    skos:definition "Relates the zlib or gzip language to the deflate language used when the compression method is the deflate method."@en ;
+    rdfs:range deflate:DeflateFormat .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+deflate:ReservedBlockType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "reserved block type"@en ;
+    skos:definition "The rule that the two type bits of a deflate block are not the reserved pair. That pair is an error, not a stored or Huffman block."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A specification constraint subclasses markup:Constraint."@en ;
+    cov:clauseNumber "1951-3.2.3" .
+
+# Particular: situation. Stereotype: gufo:SituationType.
+deflate:ReservedBlockTypeViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "reserved block type violation"@en ;
+    skos:definition "A situation in which a block header carries the reserved type bits."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. A block is an endurant and is not this situation."@en ;
+    cov:clauseNumber "1951-3.2.3" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+deflate:FullRangeAcceptance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "full range acceptance"@en ;
+    skos:definition "The rule that a compliant decompressor accepts every distance, length, and block size the format defines. A compressor may emit a narrower distance or a smaller block and still be compliant."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Narrowing by a compressor is not a reserved-block violation. The numeric bounds are recorded."@en ;
+    cov:clauseNumber "1951-3.3" ;
+    owl:disjointWith deflate:ReservedBlockType .

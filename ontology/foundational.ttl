@@ -1,0 +1,36 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-DEFLATE spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. Modeled editions, one module each:
+        RFC 1951, DEFLATE Compressed Data Format Specification version 1.3, May 1996;
+        RFC 1950, ZLIB Compressed Data Format Specification version 3.3, May 1996;
+        RFC 1952, GZIP file format specification version 4.3, May 1996.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this module. The formats are
+        ontology/deflate.ttl, ontology/zlib.ttl, and ontology/gzip.ttl.
+        Reference rows are in those module comments and in docs/clause-map.md,
+        before the axioms. Bibliographic individuals are ontology/references.ttl.
+        That file is not part of this spine's reasoner.
+        Do not add a gufo:Kind of gufo:Object to give the spine a class.
+        Follow gufo-harness/docs/gufo-use-rules.md for the gUFO stereotype
+        of each class. Do not paste specification text.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        deflate:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+deflate:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

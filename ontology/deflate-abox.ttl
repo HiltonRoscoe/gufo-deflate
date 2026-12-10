@@ -1,0 +1,33 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#deflate-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/deflate#> ;
+    dc:title "gUFO-DEFLATE block examples"@en ;
+    rdfs:comment """
+        The RFC 1951 publication is not the deflate language.
+        One data set has a stored block that is final and a fixed Huffman
+        block that is not final. No bit string from the pinned edition is copied.
+    """@en .
+
+deflate:rfc1951 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "RFC 1951"@en ;
+    rdfs:comment "The Informational publication of May 1996, DEFLATE Compressed Data Format Specification version 1.3. An object. It defines the language and is not that language."@en ;
+    markup:defines deflate:deflateLanguage .
+
+deflate:deflateLanguage a deflate:DeflateFormat ;
+    rdfs:label "deflate"@en ;
+    rdfs:comment "The formal language defined by RFC 1951. The zlib and gzip languages use this language when their method is the deflate method. They do not declare a second deflate language."@en .
+
+deflate:exampleDataSet a deflate:DataSet ;
+    rdfs:label "example data set"@en ;
+    deflate:hasBlock deflate:exampleStored , deflate:exampleFixed .
+
+deflate:exampleStored a deflate:StoredBlock , deflate:FinalBlock ;
+    rdfs:label "stored final block"@en .
+
+deflate:exampleFixed a deflate:FixedHuffmanBlock ;
+    rdfs:label "fixed Huffman block"@en .

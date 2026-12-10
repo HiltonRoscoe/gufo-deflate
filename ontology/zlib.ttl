@@ -1,0 +1,90 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. Modeled edition of this module:
+# ZLIB Compressed Data Format Specification version 3.3, May 1996 (RFC 1950).
+#
+# This module owl:imports the spine only. The gate loads ontology/deflate.ttl
+# in the same closure. That is not an owl:imports of a foreign ontology.
+#
+# DEFLATE Compressed Data Format Specification, the undated FTP document named
+# by RFC 1950. T2. Cited edition is that undated bibliographic entry.
+# Modeled edition is version 1.3, May 1996, on
+# https://hiltonroscoe.com/ns/gufo/deflate#deflate . Not an import of another
+# ontology. deflate:usesMethod links the languages. A zlib stream is not a
+# subclass of deflate:DataSet.
+# GZIP Compressed Data Format Specification, the undated FTP document named
+# by RFC 1950. T2 against the gzip module. Not a subclass either way.
+# PNG (Portable Network Graphics) specification, the undated FTP document
+# named by RFC 1950. T2. An ontology exists:
+# https://hiltonroscoe.com/ns/gufo/png# models the Third Edition, 24 June 2025.
+# Citation only. This module does not owl:imports that IRI and does not
+# declare PNG classes. No zlib class aligns with a PNG class: RFC 1950 names
+# PNG as a user of method 8, and it does not share a chunk or a scanline.
+# Fletcher, January 1982. T4 citation. No ontology.
+# ITU-T Recommendation X.224, Annex D, November 1993, the same checksum as
+# ISO 8073. T4 citation. No ontology.
+#
+# T5, ZlibFormat. No owner axiom is false of markup:FormalLanguage.
+# This owner axiom is false of a subclass of deflate:DeflateFormat: a deflate
+# data set is a sequence of blocks and has no method byte, flag byte, or
+# Adler-32 trailer. The zlib rule-set has those.
+# T5, ZlibStream. This owner axiom is false of a subclass of deflate:DataSet:
+# every data set is a sequence of blocks with a final bit. A zlib stream is
+# the wrapper around one such data set. The wrapper is not that data set.
+
+<https://hiltonroscoe.com/ns/gufo/deflate#zlib> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/deflate#> ;
+    dc:title "gUFO-DEFLATE zlib wrapper"@en ;
+    rdfs:comment """
+        Phase 3. RFC 1950. The zlib language is not the deflate language.
+        A zlib stream has one deflate data set as its compressed payload.
+        CMF, FLG, FCHECK, CINFO, and Adler-32 are recorded integer functions.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# T5 narrowing of markup:FormalLanguage. No owner axiom is false of this class.
+deflate:ZlibFormat a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "zlib format"@en ;
+    skos:definition "The formal language whose rule-set is the zlib wrapper of RFC 1950. One individual is that language. When the method is the deflate method, the compressed payload is a deflate data set."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a subclass of deflate:DeflateFormat. The false owner axiom is in the module comment."@en ;
+    owl:disjointWith deflate:GzipFormat , deflate:ZlibStream .
+
+# Particular: object. Stereotype: gufo:Kind.
+deflate:ZlibStream a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty deflate:hasCompressedData ;
+        owl:someValuesFrom deflate:DataSet
+    ] ;
+    rdfs:label "zlib stream"@en ;
+    skos:definition "A concrete zlib wrapper: a header, an optional dictionary identifier, one deflate data set, and a trailing checksum. Bytes after the checksum are not part of the stream."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex. The stream is not the deflate data set it carries. Bit fields and the checksum recurrence are recorded under clause 1950-2.2."@en ;
+    owl:disjointWith deflate:GzipMember , deflate:GzipFile .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+deflate:ZlibCheck a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "zlib check"@en ;
+    skos:definition "The rule that a compliant zlib decompressor rejects a stream whose method is not the deflate method, whose header check fails, or whose checksum does not match, and rejects an unknown preset dictionary when the dictionary flag is set. A compressor produces a correct header and checksum. A decompressor may ignore the compression-level flag."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The multiple-of-31 check and the Adler-32 sums are recorded. This class is the obligation to check them."@en ;
+    cov:clauseNumber "1950-2.3" .
+
+# Particular: situation. Stereotype: gufo:SituationType.
+deflate:ZlibCheckViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "zlib check violation"@en ;
+    skos:definition "A situation in which a zlib stream fails the header, method, dictionary, or checksum check."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. A zlib stream is an endurant and is not this situation. Ignoring the compression-level flag is not this situation."@en ;
+    cov:clauseNumber "1950-2.3" ;
+    owl:disjointWith deflate:ZlibStream .

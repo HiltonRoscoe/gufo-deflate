@@ -1,0 +1,32 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#gzip-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/deflate#> ;
+    dc:title "gUFO-DEFLATE gzip examples"@en ;
+    rdfs:comment """
+        The RFC 1952 publication defines the gzip language.
+        The example file has one member. That member carries the same deflate
+        data set as the example zlib stream and is not a zlib stream.
+    """@en .
+
+deflate:rfc1952 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "RFC 1952"@en ;
+    rdfs:comment "The Informational publication of May 1996, GZIP file format specification version 4.3. An object. It defines the gzip language and is not that language."@en ;
+    markup:defines deflate:gzipLanguage .
+
+deflate:gzipLanguage a deflate:GzipFormat ;
+    rdfs:label "gzip"@en ;
+    rdfs:comment "The formal language defined by RFC 1952. Method 8 uses the deflate language. A member is not a zlib stream."@en ;
+    deflate:usesMethod deflate:deflateLanguage .
+
+deflate:exampleGzip a deflate:GzipFile ;
+    rdfs:label "example gzip file"@en ;
+    deflate:hasMember deflate:exampleMember .
+
+deflate:exampleMember a deflate:GzipMember ;
+    rdfs:label "example gzip member"@en ;
+    deflate:hasCompressedData deflate:exampleDataSet .

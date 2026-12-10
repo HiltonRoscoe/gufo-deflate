@@ -1,0 +1,158 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is an inconsistency probe or an
+# asserted owl:disjointWith. An expected count of 0 does not pass.
+<https://hiltonroscoe.com/ns/gufo/deflate#formats-cq> a owl:Ontology ;
+    dc:title "gUFO-DEFLATE format competency questions"@en ;
+    rdfs:comment "Phases 2, 3, and 4 share one closure. The three languages are formal languages. A zlib stream and a gzip member each carry one deflate data set and are not that data set."@en .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-deflate-language> a cq:Question ;
+    cq:id "deflate-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX deflate: <https://hiltonroscoe.com/ns/gufo/deflate#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            deflate:deflateLanguage a deflate:DeflateFormat , markup:FormalLanguage .
+            deflate:rfc1951 markup:defines deflate:deflateLanguage .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-zlib-uses-deflate> a cq:Question ;
+    cq:id "zlib-uses-deflate" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX deflate: <https://hiltonroscoe.com/ns/gufo/deflate#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            deflate:zlibLanguage a deflate:ZlibFormat , markup:FormalLanguage .
+            deflate:rfc1950 markup:defines deflate:zlibLanguage .
+            deflate:zlibLanguage deflate:usesMethod deflate:deflateLanguage .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-gzip-uses-deflate> a cq:Question ;
+    cq:id "gzip-uses-deflate" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX deflate: <https://hiltonroscoe.com/ns/gufo/deflate#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            deflate:gzipLanguage a deflate:GzipFormat , markup:FormalLanguage .
+            deflate:rfc1952 markup:defines deflate:gzipLanguage .
+            deflate:gzipLanguage deflate:usesMethod deflate:deflateLanguage .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-stored-final-block> a cq:Question ;
+    cq:id "stored-final-block" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX deflate: <https://hiltonroscoe.com/ns/gufo/deflate#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+            deflate:exampleStored a deflate:StoredBlock , deflate:FinalBlock , gufo:FunctionalComplex .
+            deflate:exampleDataSet deflate:hasBlock deflate:exampleStored , deflate:exampleFixed .
+            deflate:exampleFixed a deflate:FixedHuffmanBlock .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-wrappers-carry-dataset> a cq:Question ;
+    cq:id "wrappers-carry-dataset" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX deflate: <https://hiltonroscoe.com/ns/gufo/deflate#>
+        ASK {
+            deflate:exampleZlib deflate:hasCompressedData deflate:exampleDataSet .
+            deflate:exampleMember deflate:hasCompressedData deflate:exampleDataSet .
+            deflate:exampleGzip deflate:hasMember deflate:exampleMember .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-stored-fixed-disjoint> a cq:Question ;
+    cq:id "stored-fixed-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left deflate:StoredBlock ;
+    cq:right deflate:FixedHuffmanBlock .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-deflate-zlib-languages-disjoint> a cq:Question ;
+    cq:id "deflate-zlib-languages-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left deflate:DeflateFormat ;
+    cq:right deflate:ZlibFormat .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-dataset-stream-disjoint> a cq:Question ;
+    cq:id "dataset-stream-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left deflate:DataSet ;
+    cq:right deflate:ZlibStream .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-member-stream-disjoint> a cq:Question ;
+    cq:id "member-stream-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left deflate:GzipMember ;
+    cq:right deflate:ZlibStream .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-dataset-is-not-stream> a cq:Question ;
+    cq:id "dataset-is-not-stream" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+        deflate:exampleDataSet a deflate:ZlibStream .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-publication-is-not-language> a cq:Question ;
+    cq:id "publication-is-not-language" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+        deflate:rfc1951 a deflate:DeflateFormat .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-second-final-block> a cq:Question ;
+    cq:id "second-final-block" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+        deflate:exampleFixed a deflate:FinalBlock .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-zlib-is-not-deflate> a cq:Question ;
+    cq:id "zlib-is-not-deflate" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+        deflate:zlibLanguage a deflate:DeflateFormat .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#cq-block-is-not-violation> a cq:Question ;
+    cq:id "block-is-not-violation" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+        deflate:exampleStored a deflate:ReservedBlockTypeViolation .
+        """ .

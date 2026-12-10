@@ -1,0 +1,106 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. Modeled edition of this module:
+# GZIP file format specification version 4.3, May 1996 (RFC 1952).
+#
+# This module owl:imports the spine only. The gate loads the deflate and zlib
+# modules in the same closure. That is not an owl:imports of a foreign ontology.
+#
+# DEFLATE Compressed Data Format Specification, the undated FTP document named
+# by RFC 1952. T2, same record as the zlib module's row. Method 8 uses
+# deflate:usesMethod. A gzip member is not a subclass of deflate:DataSet.
+# GZIP documentation named beside the RFC. T2 against this module's own
+# modeled edition, because the bibliographic string is not version 4.3.
+# ISO 8859-1:1987. T4 citation. No ontology. File names and comments are
+# recorded as character sequences of that set. No character class is declared.
+# ISO 3309. T4 citation. No ontology. CRC-32 stays recorded.
+# ITU-T recommendation V.42. T4 citation. No ontology.
+# Sarwate, Communications of the ACM 31(8). T4 citation.
+# Schwaderer, PC Tech Journal, April 1985. T4 citation.
+# The Rocksoft CRC notes named by the references section. T4 citation.
+#
+# T5, GzipFormat. No owner axiom is false of markup:FormalLanguage.
+# This owner axiom is false of a subclass of deflate:ZlibFormat: a zlib
+# stream's checksum is Adler-32 and its header is a method byte and a flag
+# byte. A gzip member's checksum is CRC-32 and its header begins with two
+# identification bytes. This owner axiom is false of a subclass of
+# deflate:DeflateFormat: a deflate data set has no member header and no
+# CRC-32 trailer.
+# T5, GzipFile. No owner axiom is false of a functional complex of members.
+# T5, GzipMember. The zlib axiom above is false of this class.
+
+<https://hiltonroscoe.com/ns/gufo/deflate#gzip> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/deflate#> ;
+    dc:title "gUFO-DEFLATE gzip members"@en ;
+    rdfs:comment """
+        Phase 4. RFC 1952. A gzip file is a sequence of members. A member
+        carries one deflate data set. It is not a zlib stream. Field widths,
+        CRC-32, and the size modulo 2^32 are recorded.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+deflate:GzipFormat a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "gzip format"@en ;
+    skos:definition "The formal language whose rule-set is the gzip member format of RFC 1952. One individual is that language. When the method is the deflate method, each member's compressed blocks are a deflate data set."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a subclass of deflate:DeflateFormat or deflate:ZlibFormat. The false owner axioms are in the module comment."@en ;
+    owl:disjointWith deflate:GzipFile , deflate:GzipMember .
+
+# Particular: object. Stereotype: gufo:Kind.
+deflate:GzipFile a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty deflate:hasMember ;
+        owl:someValuesFrom deflate:GzipMember
+    ] ;
+    rdfs:label "gzip file"@en ;
+    skos:definition "A sequence of gzip members with nothing before, between, or after them."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex. A file is not itself one member."@en ;
+    cov:clauseNumber "1952-2.2" ;
+    owl:disjointWith deflate:GzipMember .
+
+# Particular: object. Stereotype: gufo:Kind.
+deflate:GzipMember a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty deflate:hasCompressedData ;
+        owl:someValuesFrom deflate:DataSet
+    ] ;
+    rdfs:label "gzip member"@en ;
+    skos:definition "One gzip member: a header, optional extra fields, one deflate data set, and a trailing checksum and size."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex. The member is not a zlib stream. Identification bytes, flag bits, CRC-32, and the size are recorded under clauses 1952-2.3 and 1952-2.3.1."@en ;
+    owl:disjointWith deflate:ZlibStream .
+
+deflate:hasMember a owl:ObjectProperty ;
+    rdfs:label "has member"@en ;
+    skos:definition "Relates a gzip file to a member of that file."@en ;
+    rdfs:domain deflate:GzipFile ;
+    rdfs:range deflate:GzipMember .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+deflate:GzipCheck a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "gzip check"@en ;
+    skos:definition "The rule that a compliant compressor writes the two identification bytes, a defined method, a checksum, and a size, and clears reserved flag bits. A compliant decompressor rejects a bad identification or method and rejects a reserved flag bit. It may ignore the text hint and the operating-system byte."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The numeric identification bytes and the CRC-32 polynomial are recorded. Ignoring the text hint is not a violation."@en ;
+    cov:clauseNumber "1952-2.3.1.2" .
+
+# Particular: situation. Stereotype: gufo:SituationType.
+deflate:GzipCheckViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "gzip check violation"@en ;
+    skos:definition "A situation in which a gzip member fails the identification, method, or reserved-flag check."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. A gzip member is an endurant and is not this situation."@en ;
+    cov:clauseNumber "1952-2.3.1.2" ;
+    owl:disjointWith deflate:GzipMember .
