@@ -1,0 +1,297 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Sentences with no Camille development. Not part of the reasoned ontology.
+# This document imports the coverage vocabulary and does not import a language module.
+
+<https://hiltonroscoe.com/ns/gufo/deflate#readings-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "DEFLATE Event-B readings with no machine"@en ;
+    rdfs:comment "Classification, shape, fragment rejection, and clauses with no closure document. No Camille text."@en .
+
+deflate:EventB-dataset-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject deflate:DataSet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#DataSet; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/deflate#Block. Clause 2 describes a data set as a series of blocks that are present together. The shape is not a phase. Taking the last block is deflate:EventB-finish."@en ;
+    rdfs:label "block order"@en .
+
+deflate:EventB-format-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject deflate:DeflateFormat ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#DeflateFormat; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/deflate#DataSet. The language and a concrete data set are different individuals. The deflate module keeps them disjoint."@en ;
+    rdfs:label "format disjoint from data set"@en .
+
+deflate:EventB-window-bounds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: a distance stays inside the window and a stored block stays inside its size bound. EventBText rejects the formula: the fragment has no integer operators, so the window bound and the stored-block size bound are not emitted."@en ;
+    rdfs:label "window and stored size"@en .
+
+deflate:EventB-block-kinds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject deflate:Block ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#Block; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/deflate#ReservedBlockTypeViolation. Clause 3.2.3 names three compression methods and a reserved type that is an error. The three methods are pairwise disjoint subclasses. The reserved type is a violation, not a fourth block kind. The deflate module keeps that classification."@en ;
+    rdfs:label "three block kinds"@en .
+
+deflate:EventB-final-role a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject deflate:FinalBlock ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#FinalBlock; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/deflate#hasBlock. Being the last block is a role of a block, and a data set has one such block. That inherence and cardinality stay in the deflate module. The step that takes the block is deflate:EventB-finish."@en ;
+    rdfs:label "final block role"@en .
+
+deflate:EventB-byte-copy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: a literal byte or a distance copy is written to the output. EventBText rejects the formula: the fragment has no integer or bit operators, so the copy length, the backward distance, and the header bit positions are not emitted. The end of the data set stays deflate:EventB-finish."@en ;
+    rdfs:label "literal and distance copy"@en .
+
+deflate:EventB-narrower-range a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject deflate:FullRangeAcceptance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#FullRangeAcceptance; class: Undetermined; claim: unresolved. Clause 3.3 allows a compressor to use a narrower distance or a smaller block and does not choose one narrower range. Acceptance of the full range stays deflate:EventB-accept."@en ;
+    rdfs:label "compressor may narrow"@en .
+
+deflate:EventB-range-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject deflate:FullRangeAcceptance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#FullRangeAcceptance; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/deflate#ReservedBlockType. The obligation to accept the full range is a constraint. A compressor that uses a narrower range does not thereby commit the reserved-type violation. The deflate module keeps them disjoint."@en ;
+    rdfs:label "full-range constraint"@en .
+
+deflate:EventB-zlib-violation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject deflate:ZlibCheckViolation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#ZlibCheckViolation; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/deflate#ZlibStream. The failed check is a situation. The stream is an endurant. The zlib module keeps them disjoint. The indication step is deflate:EventB-zlib-indicate."@en ;
+    rdfs:label "zlib violation is not the stream"@en .
+
+deflate:EventB-zlib-arithmetic a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject deflate:ZlibStream ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#ZlibStream; class: Transition; claim: stream∈failed is decided by the header check, the method, the dictionary identifier, and the checksum. EventBText rejects the formula: the fragment has no integer operators, so those comparisons are not axioms of ZlibDecision. The indication that uses the failed subset stays deflate:EventB-zlib-indicate."@en ;
+    rdfs:label "zlib check arithmetic"@en .
+
+deflate:EventB-flevel a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject deflate:ZlibStream ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#ZlibStream; class: Undetermined; claim: unresolved. Clause 2.3 allows a decompressor to ignore the compression-level flag and does not choose whether the flag is read. That choice is not an error indication."@en ;
+    rdfs:label "compression level may be ignored"@en .
+
+deflate:EventB-other-dictionary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject deflate:ZlibStream ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#ZlibStream; class: Undetermined; claim: unresolved. Clause 2.3 leaves preset dictionaries to the surrounding format and does not name one dictionary. The zlib module imports neither a PNG ontology nor any other surrounding format."@en ;
+    rdfs:label "surrounding-format dictionaries"@en .
+
+deflate:EventB-gzip-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1952-2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject deflate:GzipFile ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#GzipFile; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/deflate#GzipMember. Clause 2.2 lists members one after another, with nothing before, between, or after them. The members are present together. The shape is not a phase."@en ;
+    rdfs:label "member order"@en .
+
+deflate:EventB-file-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1952-2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject deflate:GzipFile ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#GzipFile; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/deflate#GzipMember. A file is a sequence of members and is not itself one member. The gzip module keeps them disjoint."@en ;
+    rdfs:label "file disjoint from member"@en .
+
+deflate:EventB-gzip-violation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1952-2.3.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject deflate:GzipCheckViolation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#GzipCheckViolation; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/deflate#GzipMember. The failed check is a situation. The member is an endurant. The gzip module keeps them disjoint. The indication step is deflate:EventB-gzip-indicate."@en ;
+    rdfs:label "gzip violation is not the member"@en .
+
+deflate:EventB-gzip-arithmetic a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1952-2.3.1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject deflate:GzipMember ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#GzipMember; class: Transition; claim: member∈failed is decided by the identification bytes, the method, and the reserved flag bits. EventBText rejects the formula: the fragment has no integer operators, so those comparisons are not axioms of GzipDecision. The indication that uses the failed subset stays deflate:EventB-gzip-indicate."@en ;
+    rdfs:label "gzip check arithmetic"@en .
+
+deflate:EventB-ftext a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1952-2.3.1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject deflate:GzipMember ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#GzipMember; class: Undetermined; claim: unresolved. Clause 2.3.1.2 allows a decompressor to ignore the text hint and the operating-system byte and does not choose whether they are read. That choice is not an error indication."@en ;
+    rdfs:label "text hint may be ignored"@en .
+
+deflate:EventB-no-closure-prose a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-1.1" ;
+    ebcov:clauseNumber "1951-1.2" ;
+    ebcov:clauseNumber "1951-1.3" ;
+    ebcov:clauseNumber "1951-1.5" ;
+    ebcov:clauseNumber "1951-1.6" ;
+    ebcov:clauseNumber "1951-5" ;
+    ebcov:clauseNumber "1951-7" ;
+    ebcov:clauseNumber "1951-8" ;
+    ebcov:clauseNumber "1951-9" ;
+    ebcov:clauseNumber "1950-1.1" ;
+    ebcov:clauseNumber "1950-1.2" ;
+    ebcov:clauseNumber "1950-1.3" ;
+    ebcov:clauseNumber "1950-1.5" ;
+    ebcov:clauseNumber "1950-1.6" ;
+    ebcov:clauseNumber "1950-3" ;
+    ebcov:clauseNumber "1950-4" ;
+    ebcov:clauseNumber "1950-6" ;
+    ebcov:clauseNumber "1950-7" ;
+    ebcov:clauseNumber "1952-1.1" ;
+    ebcov:clauseNumber "1952-1.2" ;
+    ebcov:clauseNumber "1952-1.3" ;
+    ebcov:clauseNumber "1952-1.5" ;
+    ebcov:clauseNumber "1952-1.6" ;
+    ebcov:clauseNumber "1952-3" ;
+    ebcov:clauseNumber "1952-5" ;
+    ebcov:clauseNumber "1952-6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class under ontology/ carries these clause numbers, and the leaves have no cov:addressedBy, so there is no closure document. No document IRI. The clauses name a purpose, an audience, a scope, a glossary, a history, a bibliography, a software pointer, contributors, or an address, and they name no before-state and no after-state."@en ;
+    rdfs:label "clauses with no closure and no state change"@en .
+
+deflate:EventB-general-accept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-1.4" ;
+    ebcov:clauseNumber "1950-1.4" ;
+    ebcov:clauseNumber "1952-1.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: a conforming input is accepted. No class under ontology/ carries these clause numbers, and the leaves have no cov:addressedBy, so there is no closure document. No document IRI. Each clause points at the detailed checks. Those checks are deflate:EventB-accept, deflate:EventB-zlib-indicate, and deflate:EventB-gzip-indicate."@en ;
+    rdfs:label "general compliance has no closure document"@en .
+
+deflate:EventB-lsb-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.1" ;
+    ebcov:clauseNumber "1952-2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: a multi-byte integer is stored least-significant byte first. No class under ontology/ carries these clause numbers, and the leaves have no cov:addressedBy, so there is no closure document. No document IRI. EventBText would also reject the formula: the fragment has no integer operators."@en ;
+    rdfs:label "least-significant byte first"@en .
+
+deflate:EventB-msb-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: a multi-byte integer is stored most-significant byte first. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. EventBText would also reject the formula: the fragment has no integer operators."@en ;
+    rdfs:label "most-significant byte first"@en .
+
+deflate:EventB-bit-pack a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: non-Huffman elements pack from the least-significant bit and Huffman codes pack from the most-significant bit. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. EventBText rejects the formula: the fragment has no bit operators."@en ;
+    rdfs:label "bit packing"@en .
+
+deflate:EventB-prefix-tree a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: a parser walks a prefix tree from the root, one input bit per edge. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. EventBText rejects the formula: the fragment has no bit-labeled tree."@en ;
+    rdfs:label "prefix-tree walk"@en .
+
+deflate:EventB-code-lengths a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: code lengths determine the Huffman integers. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. EventBText rejects the formula: the fragment has no integer operators."@en ;
+    rdfs:label "code-length assignment"@en .
+
+deflate:EventB-stored-block a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: LEN bytes are copied and NLEN is the ones' complement of LEN. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. EventBText rejects the formula: the fragment has no integer operators. The stored method as a kind of block stays the classification deflate:EventB-block-kinds."@en ;
+    rdfs:label "stored block length"@en .
+
+deflate:EventB-length-distance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration of length codes and distance codes. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. The tables are integer codes with extra bits. EventBText rejects that formula. The block that carries them stays deflate:Block."@en ;
+    rdfs:label "length and distance tables"@en .
+
+deflate:EventB-fixed-codes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration of the fixed code lengths. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. EventBText rejects the formula: the fragment has no integer operators. The fixed method as a kind of block stays deflate:EventB-block-kinds."@en ;
+    rdfs:label "fixed Huffman lengths"@en .
+
+deflate:EventB-dynamic-header a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: HLIT, HDIST, and HCLEN are read and then the code-length alphabet. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. EventBText rejects the formula: the fragment has no bit-field arithmetic. The dynamic method as a kind of block stays deflate:EventB-block-kinds."@en ;
+    rdfs:label "dynamic Huffman header"@en .
+
+deflate:EventB-compressor-search a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4 describes a hash search and an optional lazy match, says a compressor need not follow it, and leaves the truncation and the lazy-match parameters to the implementation. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI."@en ;
+    rdfs:label "compressor search"@en .
+
+deflate:EventB-deflate-security a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 6 recommends an integrity check and does not choose one. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. The wrapper checks stay deflate:EventB-zlib-indicate and deflate:EventB-gzip-indicate."@en ;
+    rdfs:label "deflate integrity recommendation"@en .
+
+deflate:EventB-zlib-layout a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: CMF, FLG, FCHECK, CINFO, the dictionary identifier, and the Adler-32 pair are integer fields of the stream. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. EventBText rejects the formula: the fragment has no modular arithmetic. The error indication for a failed check stays deflate:EventB-zlib-indicate."@en ;
+    rdfs:label "zlib field layout"@en .
+
+deflate:EventB-zlib-security a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5 warns that skipping the checksum can hide corruption and does not name a new after-state. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. The indication stays deflate:EventB-zlib-indicate."@en ;
+    rdfs:label "zlib checksum warning"@en .
+
+deflate:EventB-preset-dictionary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-8.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 8.1 says the dictionary bytes are application-specific and does not fix them. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. Rejection of an unknown dictionary stays deflate:EventB-zlib-indicate."@en ;
+    rdfs:label "preset dictionary bytes"@en .
+
+deflate:EventB-adler a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-8.2" ;
+    ebcov:clauseNumber "1950-9" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: Adler-32 is the pair of sums modulo 65521. No class under ontology/ carries these clause numbers, and the leaves have no cov:addressedBy, so there is no closure document. No document IRI. EventBText rejects the formula: the fragment has no modular recurrence. The comparison a decompressor performs stays deflate:EventB-zlib-indicate."@en ;
+    rdfs:label "Adler-32 recurrence"@en .
+
+deflate:EventB-member-diagram a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1952-2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order of the member header, the compressed blocks, the CRC, and the size. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. The CRC and the size modulo 2^32 are integer functions. EventBText rejects that formula. The member as a kind stays in the gzip module."@en ;
+    rdfs:label "member diagram"@en .
+
+deflate:EventB-gzip-header a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1952-2.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: identification, method, flags, time, extra flags, and the operating-system byte are fields of the member. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. File names and comments are character sequences of the cited ISO 8859-1, and this ontology declares no character class. EventBText rejects the bit-field formula. The error indication stays deflate:EventB-gzip-indicate."@en ;
+    rdfs:label "gzip header fields"@en .
+
+deflate:EventB-extra-field a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1952-2.3.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order of a length-prefixed extra field and its subfields. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. EventBText rejects the formula: the fragment has no length-prefixed byte sequence."@en ;
+    rdfs:label "gzip extra field"@en .
+
+deflate:EventB-gzip-security a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1952-4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4 recommends an integrity check such as the CRC and does not add a second after-state. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. The polynomial is an integer function. EventBText rejects that formula. Reserved-flag rejection stays deflate:EventB-gzip-indicate."@en ;
+    rdfs:label "gzip integrity recommendation"@en .
+
+deflate:EventB-utility-names a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1952-7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 7 describes one utility's file-name conventions. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. The character set is the cited ISO 8859-1:1987, and this ontology declares no character class."@en ;
+    rdfs:label "gzip utility names"@en .
+
+deflate:EventB-crc-sample a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1952-8" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: CRC-32 is the polynomial and the lookup table in the appendix. No class under ontology/ carries this clause number, and the leaf has no cov:addressedBy, so there is no closure document. No document IRI. EventBText rejects the formula: the fragment has no CRC polynomial."@en ;
+    rdfs:label "CRC-32 sample"@en .

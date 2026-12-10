@@ -1,0 +1,16 @@
+context ZlibDecision /* Shallow context for RFC 1950 clause 2.3. ZlibStream is the set of deflate:ZlibStream individuals. failed is the subset whose header, method, dictionary, or checksum check does not hold. Phase is machine state. Those checks are not formulas of this context. */
+
+sets
+  ZlibStream /* Individuals of a zlib stream. The class stays in the zlib module. */
+  Phase /* presented or rejected. Not an OWL class. */
+
+constants
+  failed /* Streams for which clause 2.3 requires an error indication. */
+  presented
+  rejected
+
+axioms
+  @failedSubset failed⊆ZlibStream /* The indication guard quantifies over this subset and adds no stream outside it. */
+  @phases partition(Phase,{presented},{rejected}) /* The two phases are distinct and exhaust Phase. */
+
+end

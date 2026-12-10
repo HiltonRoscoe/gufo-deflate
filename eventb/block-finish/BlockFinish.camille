@@ -1,0 +1,27 @@
+machine BlockFinish /* Abstract machine for RFC 1951 clause 3.2.3. finish takes the block that ends the data set. A block that is not final has no event here. Copying literal bytes and distance strings is not a variable of this machine. */
+
+sees BlockPhase
+
+variables
+  phase /* Whether the last block has been taken. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ reading
+  end
+
+  event finish /* Take the last block. Clause 3.2.3. A non-final block has no event. */
+  any block
+  where
+  @grd_phase phase=reading
+  @grd_block block∈Block
+  @grd_final block∈finalBlock
+  then
+  @act_phase phase ≔ finished
+  end
+
+end

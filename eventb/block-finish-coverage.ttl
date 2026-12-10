@@ -1,0 +1,84 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Last block of a deflate data set. Not part of the reasoned ontology.
+# This document imports the coverage vocabulary and does not import the deflate module.
+
+<https://hiltonroscoe.com/ns/gufo/deflate#block-finish-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "DEFLATE block-finish Event-B coverage"@en ;
+    rdfs:comment "RFC 1951 clause 3.2.3. Taking the last block finishes the data set. The development is eventb/block-finish/."@en .
+
+deflate:EventB-block-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.3" ;
+    ebcov:status "context" ;
+    ebcov:subject deflate:Block ;
+    ebcov:rodinComponent "BlockPhase.buc" ;
+    ebcov:rodinElement "Block" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#Block; class: Transition; claim: the block parameter is drawn from this set. Carrier set of the blocks a decoder is offered. The class stays in the deflate module."@en ;
+    rdfs:label "block carrier set"@en .
+
+deflate:EventB-final-subset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.3" ;
+    ebcov:status "context" ;
+    ebcov:subject deflate:FinalBlock ;
+    ebcov:rodinComponent "BlockPhase.buc" ;
+    ebcov:rodinElement "finalBlock" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#FinalBlock; class: Transition; claim: block∈finalBlock. Subset of blocks that end the data set. The final bit is not a formula of this context."@en ;
+    rdfs:label "final-block subset"@en .
+
+deflate:EventB-block-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "BlockPhase.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is reading or finished. Machine state. carrier: none. reading and finished are not a gUFO class and not an OWL enumeration."@en ;
+    rdfs:label "block phase"@en .
+
+deflate:EventB-finish a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject deflate:Block ;
+    ebcov:rodinComponent "BlockFinish.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=reading" ;
+    ebcov:guard "block∈Block" ;
+    ebcov:guard "block∈finalBlock" ;
+    ebcov:action "phase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#Block; class: Transition; claim: phase=reading and block∈finalBlock, then phase ≔ finished. Clause 3.2.3 enables another block only while the block just read is not the last, and taking the last block ends the data set. The deflate module declares no event class for that step, and this machine does not add one. A block outside finalBlock has no finish event."@en ;
+    rdfs:label "finish the data set"@en .
+
+deflate:EventB-finish-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject deflate:Block ;
+    ebcov:rodinComponent "BlockFinish_flag.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:refines "finish" ;
+    ebcov:guard "phase=reading" ;
+    ebcov:guard "block∈Block" ;
+    ebcov:guard "block∈finalBlock" ;
+    ebcov:action "phase ≔ finished" ;
+    ebcov:action "ended ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#Block; class: Transition; claim: phase=reading and block∈finalBlock, then phase ≔ finished and ended ≔ TRUE. The concrete finish refines the abstract finish and raises the flag. The final-block guard is not weakened."@en ;
+    rdfs:label "finish the data set, flag"@en .
+
+deflate:EventB-finish-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject deflate:Block ;
+    ebcov:rodinComponent "BlockFinish_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#Block; class: Transition; claim: phase=finished exactly when ended is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "finish gluing invariant"@en .
+
+deflate:EventB-ended a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BlockFinish_flag.bum" ;
+    ebcov:rodinElement "ended" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: ended records that the last block was taken. Machine state. carrier: none. The flag is not a gUFO class."@en ;
+    rdfs:label "ended flag"@en .

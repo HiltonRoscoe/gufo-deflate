@@ -1,0 +1,16 @@
+context RangePhase /* Shallow context for RFC 1951 clause 3.3. Value is machine state for a distance, a length, or a block size. fullRange is the subset a decompressor must accept. Phase is not a gUFO class. The numeric tables are not a formula of this context. */
+
+sets
+  Value /* Distances, lengths, and block sizes the format defines. Not an OWL class. */
+  Phase /* Whether such a value has been accepted. Not an OWL class. */
+
+constants
+  fullRange /* Values a compliant decompressor accepts. */
+  pending
+  accepted
+
+axioms
+  @fullSubset fullRange⊆Value /* The accept guard quantifies over this subset and adds no value outside it. */
+  @phases partition(Phase,{pending},{accepted}) /* A value is not yet accepted, or it has been accepted. */
+
+end

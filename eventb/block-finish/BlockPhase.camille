@@ -1,0 +1,16 @@
+context BlockPhase /* Shallow context for RFC 1951 clause 3.2.3. Block is the set of deflate:Block individuals. finalBlock is the subset whose final bit is set. Phase is machine state and is not a gUFO class. The bit layout is not a formula of this context. */
+
+sets
+  Block /* Individuals of a deflate block. The class stays in the deflate module. */
+  Phase /* Whether another block may still be taken. Not an OWL class. */
+
+constants
+  finalBlock /* Blocks that end the data set. */
+  reading
+  finished
+
+axioms
+  @finalSubset finalBlock⊆Block /* The finish guard quantifies over this subset and adds no block that is not final. */
+  @phases partition(Phase,{reading},{finished}) /* A data set is still open, or its last block has been taken. */
+
+end

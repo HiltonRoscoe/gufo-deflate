@@ -1,0 +1,27 @@
+machine GzipError /* Abstract machine for RFC 1952 clause 2.3.1.2. indicate gives an error indication for a member in failed. A member outside failed has no event. The member individual is unchanged. */
+
+sees GzipDecision
+
+variables
+  phase /* Whether the presented member has been rejected. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ presented
+  end
+
+  event indicate /* Error indication for a failed check. Clause 2.3.1.2. A member outside failed has no event. */
+  any member
+  where
+  @grd_phase phase=presented
+  @grd_member member∈GzipMember
+  @grd_failed member∈failed
+  then
+  @act_phase phase ≔ rejected
+  end
+
+end
