@@ -1,0 +1,626 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#clauses> a owl:Ontology ;
+    dc:title "gUFO-DEFLATE clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for RFC 1951, RFC 1950, and RFC 1952. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+cov:clauseTitle a owl:AnnotationProperty .
+cov:parentClause a owl:AnnotationProperty .
+cov:owningPhase a owl:AnnotationProperty .
+cov:isLeaf a owl:DatatypeProperty .
+cov:isNormative a owl:DatatypeProperty .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1> a cov:Clause ;
+    cov:clauseNumber "1951-1" ;
+    cov:clauseTitle "Introduction" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:isNormative true
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1.1> a cov:Clause ;
+    cov:clauseNumber "1951-1.1" ;
+    cov:clauseTitle "Purpose" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1.2> a cov:Clause ;
+    cov:clauseNumber "1951-1.2" ;
+    cov:clauseTitle "Intended audience" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1.3> a cov:Clause ;
+    cov:clauseNumber "1951-1.3" ;
+    cov:clauseTitle "Scope" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1.4> a cov:Clause ;
+    cov:clauseNumber "1951-1.4" ;
+    cov:clauseTitle "Compliance" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1.5> a cov:Clause ;
+    cov:clauseNumber "1951-1.5" ;
+    cov:clauseTitle "Definitions of terms and conventions used" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1.6> a cov:Clause ;
+    cov:clauseNumber "1951-1.6" ;
+    cov:clauseTitle "Changes from previous versions" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-2> a cov:Clause ;
+    cov:clauseNumber "1951-2" ;
+    cov:clauseTitle "Compressed representation overview" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3> a cov:Clause ;
+    cov:clauseNumber "1951-3" ;
+    cov:clauseTitle "Detailed specification" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:isNormative true
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.1> a cov:Clause ;
+    cov:clauseNumber "1951-3.1" ;
+    cov:clauseTitle "Overall conventions" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.1.1> a cov:Clause ;
+    cov:clauseNumber "1951-3.1.1" ;
+    cov:clauseTitle "Packing into bytes" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2> a cov:Clause ;
+    cov:clauseNumber "1951-3.2" ;
+    cov:clauseTitle "Compressed block format" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2.1> a cov:Clause ;
+    cov:clauseNumber "1951-3.2.1" ;
+    cov:clauseTitle "Synopsis of prefix and Huffman coding" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2.2> a cov:Clause ;
+    cov:clauseNumber "1951-3.2.2" ;
+    cov:clauseTitle "Use of Huffman coding in the deflate format" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2.3> a cov:Clause ;
+    cov:clauseNumber "1951-3.2.3" ;
+    cov:clauseTitle "Details of block format" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2.4> a cov:Clause ;
+    cov:clauseNumber "1951-3.2.4" ;
+    cov:clauseTitle "Non-compressed blocks (BTYPE=00)" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2.5> a cov:Clause ;
+    cov:clauseNumber "1951-3.2.5" ;
+    cov:clauseTitle "Compressed blocks (length and distance codes)" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2.6> a cov:Clause ;
+    cov:clauseNumber "1951-3.2.6" ;
+    cov:clauseTitle "Compression with fixed Huffman codes (BTYPE=01)" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2.7> a cov:Clause ;
+    cov:clauseNumber "1951-3.2.7" ;
+    cov:clauseTitle "Compression with dynamic Huffman codes (BTYPE=10)" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3.3> a cov:Clause ;
+    cov:clauseNumber "1951-3.3" ;
+    cov:clauseTitle "Compliance" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-3>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-4> a cov:Clause ;
+    cov:clauseNumber "1951-4" ;
+    cov:clauseTitle "Compression algorithm details" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-5> a cov:Clause ;
+    cov:clauseNumber "1951-5" ;
+    cov:clauseTitle "References" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-6> a cov:Clause ;
+    cov:clauseNumber "1951-6" ;
+    cov:clauseTitle "Security Considerations" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-7> a cov:Clause ;
+    cov:clauseNumber "1951-7" ;
+    cov:clauseTitle "Source code" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-8> a cov:Clause ;
+    cov:clauseNumber "1951-8" ;
+    cov:clauseTitle "Acknowledgements" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1951-9> a cov:Clause ;
+    cov:clauseNumber "1951-9" ;
+    cov:clauseTitle "Author's Address" ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1> a cov:Clause ;
+    cov:clauseNumber "1950-1" ;
+    cov:clauseTitle "Introduction" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:isNormative true
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1.1> a cov:Clause ;
+    cov:clauseNumber "1950-1.1" ;
+    cov:clauseTitle "Purpose" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1.2> a cov:Clause ;
+    cov:clauseNumber "1950-1.2" ;
+    cov:clauseTitle "Intended audience" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1.3> a cov:Clause ;
+    cov:clauseNumber "1950-1.3" ;
+    cov:clauseTitle "Scope" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1.4> a cov:Clause ;
+    cov:clauseNumber "1950-1.4" ;
+    cov:clauseTitle "Compliance" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1.5> a cov:Clause ;
+    cov:clauseNumber "1950-1.5" ;
+    cov:clauseTitle "Definitions of terms and conventions used" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1.6> a cov:Clause ;
+    cov:clauseNumber "1950-1.6" ;
+    cov:clauseTitle "Changes from previous versions" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-2> a cov:Clause ;
+    cov:clauseNumber "1950-2" ;
+    cov:clauseTitle "Detailed specification" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:isNormative true
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-2.1> a cov:Clause ;
+    cov:clauseNumber "1950-2.1" ;
+    cov:clauseTitle "Overall conventions" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-2.2> a cov:Clause ;
+    cov:clauseNumber "1950-2.2" ;
+    cov:clauseTitle "Data format" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-2.3> a cov:Clause ;
+    cov:clauseNumber "1950-2.3" ;
+    cov:clauseTitle "Compliance" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-3> a cov:Clause ;
+    cov:clauseNumber "1950-3" ;
+    cov:clauseTitle "References" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-4> a cov:Clause ;
+    cov:clauseNumber "1950-4" ;
+    cov:clauseTitle "Source code" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-5> a cov:Clause ;
+    cov:clauseNumber "1950-5" ;
+    cov:clauseTitle "Security Considerations" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-6> a cov:Clause ;
+    cov:clauseNumber "1950-6" ;
+    cov:clauseTitle "Acknowledgements" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-7> a cov:Clause ;
+    cov:clauseNumber "1950-7" ;
+    cov:clauseTitle "Authors' Addresses" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-8> a cov:Clause ;
+    cov:clauseNumber "1950-8" ;
+    cov:clauseTitle "Appendix: Rationale" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-8.1> a cov:Clause ;
+    cov:clauseNumber "1950-8.1" ;
+    cov:clauseTitle "Preset dictionaries" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-8>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-8.2> a cov:Clause ;
+    cov:clauseNumber "1950-8.2" ;
+    cov:clauseTitle "The Adler-32 algorithm" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-8>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1950-9> a cov:Clause ;
+    cov:clauseNumber "1950-9" ;
+    cov:clauseTitle "Appendix: Sample code" ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1> a cov:Clause ;
+    cov:clauseNumber "1952-1" ;
+    cov:clauseTitle "Introduction" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:isNormative true
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1.1> a cov:Clause ;
+    cov:clauseNumber "1952-1.1" ;
+    cov:clauseTitle "Purpose" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1.2> a cov:Clause ;
+    cov:clauseNumber "1952-1.2" ;
+    cov:clauseTitle "Intended audience" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1.3> a cov:Clause ;
+    cov:clauseNumber "1952-1.3" ;
+    cov:clauseTitle "Scope" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1.4> a cov:Clause ;
+    cov:clauseNumber "1952-1.4" ;
+    cov:clauseTitle "Compliance" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1.5> a cov:Clause ;
+    cov:clauseNumber "1952-1.5" ;
+    cov:clauseTitle "Definitions of terms and conventions used" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1.6> a cov:Clause ;
+    cov:clauseNumber "1952-1.6" ;
+    cov:clauseTitle "Changes from previous versions" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2> a cov:Clause ;
+    cov:clauseNumber "1952-2" ;
+    cov:clauseTitle "Detailed specification" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    cov:isNormative true
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2.1> a cov:Clause ;
+    cov:clauseNumber "1952-2.1" ;
+    cov:clauseTitle "Overall conventions" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2.2> a cov:Clause ;
+    cov:clauseNumber "1952-2.2" ;
+    cov:clauseTitle "File format" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2.3> a cov:Clause ;
+    cov:clauseNumber "1952-2.3" ;
+    cov:clauseTitle "Member format" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2.3.1> a cov:Clause ;
+    cov:clauseNumber "1952-2.3.1" ;
+    cov:clauseTitle "Member header and trailer" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2.3>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2.3.1.1> a cov:Clause ;
+    cov:clauseNumber "1952-2.3.1.1" ;
+    cov:clauseTitle "Extra field" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2.3.1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2.3.1.2> a cov:Clause ;
+    cov:clauseNumber "1952-2.3.1.2" ;
+    cov:clauseTitle "Compliance" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative true
+    ;
+    cov:parentClause <https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-2.3.1>
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-3> a cov:Clause ;
+    cov:clauseNumber "1952-3" ;
+    cov:clauseTitle "References" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-4> a cov:Clause ;
+    cov:clauseNumber "1952-4" ;
+    cov:clauseTitle "Security Considerations" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-5> a cov:Clause ;
+    cov:clauseNumber "1952-5" ;
+    cov:clauseTitle "Acknowledgements" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-6> a cov:Clause ;
+    cov:clauseNumber "1952-6" ;
+    cov:clauseTitle "Author's Address" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-7> a cov:Clause ;
+    cov:clauseNumber "1952-7" ;
+    cov:clauseTitle "Appendix: Jean-Loup Gailly's gzip utility" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Clause-1952-8> a cov:Clause ;
+    cov:clauseNumber "1952-8" ;
+    cov:clauseTitle "Appendix: Sample CRC Code" ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    cov:isNormative false
+    .
+

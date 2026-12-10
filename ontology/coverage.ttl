@@ -1,0 +1,305 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#coverage> a owl:Ontology ;
+    dc:title "gUFO-DEFLATE clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+cov:status a owl:AnnotationProperty .
+cov:addressedBy a owl:AnnotationProperty .
+cov:nonAxiomatizationRationale a owl:AnnotationProperty .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-1.1> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause states the purpose of the format. It names no block header and no code length." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-1.2> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause names the readers of the document. It states no block layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-1.3> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause bounds which byte sequences the format covers. Those sequences are deflate:DataSet and deflate:Block. The clause states no bit layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-1.4> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-1.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause says a decompressor accepts the full ranges and a compressor may use less. That rule is the class deflate:FullRangeAcceptance." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-1.5> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-1.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause defines words used later, including the name of the deflate method. The language that name denotes is deflate:DeflateFormat. The clause is a glossary and states no bit layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-1.6> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-1.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause records editorial history through version 1.3. It states no block layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-2> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-2" ;
+    cov:status "encoded" ;
+    cov:addressedBy deflate:DeflateFormat .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-3.1> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Multi-byte integers in this clause are stored least-significant byte first. That byte order is an integer function of the stored bytes. OWL 2 DL has no byte-order arithmetic." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-3.1.1> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-3.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Non-Huffman elements are packed from the least-significant bit and Huffman codes from the most-significant bit. Those are bit-offset functions. OWL 2 DL has no bit-offset arithmetic." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-3.2.1> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-3.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A prefix code is a binary tree whose edges are bits and whose leaves are symbols. OWL 2 DL has no bit-labeled tree of unbounded depth. The block that carries a code is deflate:Block." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-3.2.2> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-3.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Literal, length, and distance alphabets are assigned code lengths, and one symbol is the end of the block. Those lengths are an integer table. OWL 2 DL does not axiomatize that table." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-3.2.3> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-3.2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy deflate:Block .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-3.2.4> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-3.2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "LEN and NLEN are 16-bit integers and NLEN is the ones' complement of LEN. OWL 2 DL has no ones'-complement arithmetic. The stored block is deflate:StoredBlock." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-3.2.5> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-3.2.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Length and distance symbols are finite integer tables, with extra bits beside a symbol. OWL 2 DL does not axiomatize those tables. The block that carries them is deflate:Block." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-3.2.6> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-3.2.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The fixed code lengths are a table from symbol number to bit length. OWL 2 DL does not axiomatize that table. The block that uses the table is deflate:FixedHuffmanBlock." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-3.2.7> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-3.2.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "HLIT, HDIST, HCLEN, and the code-length alphabet are integer header fields. OWL 2 DL has no bit-field arithmetic. The block that carries them is deflate:DynamicHuffmanBlock." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-3.3> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy deflate:FullRangeAcceptance .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-4> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause describes a compressor's search for duplicated strings. Match distances and the lazy match are integer choices. OWL 2 DL does not compute that search. The data set those blocks form is deflate:DataSet." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-5> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause is a bibliography. Each cited work is an individual in ontology/references.ttl. The clause states no block layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-6> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause says a compressed sequence is sensitive to corruption. It states no block layout. Integrity checks of the wrappers are deflate:ZlibCheck and deflate:GzipCheck." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-7> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause names an external software package. It states no block layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-8> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause names contributors. It states no block layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1951-9> a cov:ClauseCoverage ;
+    cov:clauseNumber "1951-9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause is a postal address. It states no block layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-1.1> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause states the purpose of the wrapper. It names no header field and no checksum polynomial." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-1.2> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause names the readers of the document. It states no stream layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-1.3> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause bounds which byte sequences the wrapper covers. Those sequences are deflate:ZlibStream. The clause states no bit layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-1.4> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-1.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause says a compliant stream uses the checks in the detailed specification. Those checks are the class deflate:ZlibCheck." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-1.5> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-1.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause defines words used later, including the name of the zlib wrapper. The language that name denotes is deflate:ZlibFormat. The clause is a glossary and states no bit layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-1.6> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-1.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause records editorial history through version 3.3, including the introduction of the preset dictionary. It states no stream layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-2.1> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Multi-byte integers in this clause are stored least-significant byte first, except where a later clause says otherwise. That byte order is an integer function. OWL 2 DL has no byte-order arithmetic." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-2.2> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "CMF, FLG, FCHECK as a multiple of 31, CINFO, the dictionary identifier, and the Adler-32 pair modulo 65521 are integer functions. OWL 2 DL has no modular arithmetic. The wrapper that carries them is deflate:ZlibStream." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-2.3> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy deflate:ZlibCheck .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-3> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause is a bibliography. Each cited work is an individual in ontology/references.ttl. The clause states no stream layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-4> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause names an external software package. It states no stream layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-5> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause says a compressed sequence is sensitive to corruption. The check a decompressor performs is deflate:ZlibCheck. This clause states no header field." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-6> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause names contributors. It states no stream layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-7> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause is a postal address. It states no stream layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-8.1> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-8.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A preset dictionary is identified by an application-specific integer, and this appendix does not fix the dictionary bytes. OWL 2 DL has no dictionary-byte identity. Rejection of an unknown dictionary is deflate:ZlibCheck." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-8.2> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-8.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Adler-32 is the pair of sums modulo 65521. OWL 2 DL has no modular recurrence. The comparison a decompressor performs is deflate:ZlibCheck." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1950-9> a cov:ClauseCoverage ;
+    cov:clauseNumber "1950-9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause is sample Adler-32 code. The sums modulo 65521 are an integer recurrence. OWL 2 DL has no modular recurrence." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-1.1> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause states the purpose of the member format. It names no identification byte and no checksum polynomial." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-1.2> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause names the readers of the document. It states no member layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-1.3> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause bounds which byte sequences the format covers. Those sequences are deflate:GzipFile and deflate:GzipMember. The clause states no bit layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-1.4> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-1.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause says a compliant member uses the checks in the detailed specification. Those checks are the class deflate:GzipCheck." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-1.5> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-1.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause defines words used later, including the name of the gzip member format. The language that name denotes is deflate:GzipFormat. The clause is a glossary and states no bit layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-1.6> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-1.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause records editorial history through version 4.3. It states no member layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-2.1> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Multi-byte integers in this clause are stored least-significant byte first. That byte order is an integer function. OWL 2 DL has no byte-order arithmetic." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-2.2> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy deflate:GzipFile .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-2.3> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The member diagram is a sequence of fixed-width bytes, a CRC-32, and a size modulo 2^32. OWL 2 DL has no checksum polynomial and no modular size. The member is deflate:GzipMember." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-2.3.1> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-2.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "ID1, ID2, the method byte, and the flag bits are integer fields. File names and comments are ISO 8859-1 character sequences, and this ontology declares no character class. OWL 2 DL has no bit-field arithmetic. Method 8 is deflate:usesMethod on the gzip language." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-2.3.1.1> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-2.3.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The extra field is a 16-bit length followed by that many bytes, and each subfield carries a two-byte identifier and a length. OWL 2 DL has no length-prefixed byte sequence." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-2.3.1.2> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-2.3.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy deflate:GzipCheck .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-3> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause is a bibliography. Each cited work is an individual in ontology/references.ttl. The clause states no member layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-4> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause says a compressed sequence is sensitive to corruption and points at the CRC-32. The polynomial is an integer function. OWL 2 DL has no CRC polynomial. Rejection of a reserved flag is deflate:GzipCheck." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-5> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause names contributors. It states no member layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-6> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause is a postal address. It states no member layout." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-7> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The clause describes the gzip utility's file-name conventions. The member that carries a name is deflate:GzipMember. The character set of that name is the cited ISO 8859-1:1987, and this ontology declares no character class." .
+
+<https://hiltonroscoe.com/ns/gufo/deflate#Coverage-1952-8> a cov:ClauseCoverage ;
+    cov:clauseNumber "1952-8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendix prints a CRC-32 implementation. The polynomial and the lookup table are integer functions. OWL 2 DL has no CRC polynomial." .
+

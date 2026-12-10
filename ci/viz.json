@@ -1,0 +1,9 @@
+{
+  "title": "DEFLATE",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "deflate": "deflate.ttl",
+    "zlib": "zlib.ttl",
+    "gzip": "gzip.ttl"
+  }
+}

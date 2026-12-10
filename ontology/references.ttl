@@ -1,0 +1,124 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Bibliographic individuals. Not loaded by the reasoner.
+# This module imports the citation vocabulary and the spine.
+# The spine's reasoner does not import this module and does not import
+# https://hiltonroscoe.com/ns/gufo/citation# .
+# The three properties are not declared in the deflate namespace.
+
+<https://hiltonroscoe.com/ns/gufo/deflate#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/deflate#> ;
+    dc:title "gUFO-DEFLATE citation records"@en ;
+    rdfs:comment """
+        T2 and T4 rows for the three modeled editions.
+        A cited edition string that is not the modeled edition is a
+        citation record. It is not an owl:imports and not a subclass.
+        T4 rows are markup:ReferencedPublication and have no modeledBy.
+        No character class and no checksum class is declared here.
+    """@en .
+
+# Modeled editions, one string each. The subjects are the module documents.
+<https://hiltonroscoe.com/ns/gufo/deflate#deflate> cit:modeledEdition "DEFLATE Compressed Data Format Specification version 1.3, May 1996" .
+<https://hiltonroscoe.com/ns/gufo/deflate#zlib> cit:modeledEdition "ZLIB Compressed Data Format Specification version 3.3, May 1996" .
+<https://hiltonroscoe.com/ns/gufo/deflate#gzip> cit:modeledEdition "GZIP file format specification version 4.3, May 1996" .
+
+# PNG is a different ontology and a different edition. Citation only.
+<https://hiltonroscoe.com/ns/gufo/png#> cit:modeledEdition "Portable Network Graphics (PNG) Specification (Third Edition), W3C Recommendation 24 June 2025" .
+
+# ---------------------------------------------------------------------------
+# T2. Cited bibliographic string is not the modeled edition.
+# ---------------------------------------------------------------------------
+
+deflate:citedDeflateFtp a markup:ReferencedPublication ;
+    rdfs:label "DEFLATE Compressed Data Format Specification"@en ;
+    rdfs:comment "T2. RFC 1950 and RFC 1952 cite the undated FTP document by this title. The modeled edition is version 1.3, May 1996. Not an import of another ontology. A zlib stream and a gzip member are not subclasses of a deflate data set."@en ;
+    cit:citedEdition "Deutsch, L.P., \"DEFLATE Compressed Data Format Specification\"" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/deflate#deflate> .
+
+deflate:citedZlibDocumentation a markup:ReferencedPublication ;
+    rdfs:label "ZLIB documentation and sources"@en ;
+    rdfs:comment "T2. RFC 1951 cites the zlib documentation and sources. That bibliographic string is not version 3.3, May 1996. Not an import."@en ;
+    cit:citedEdition "Gailly, J.-L., and Adler, M., ZLIB documentation and sources" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/deflate#zlib> .
+
+deflate:citedGzipSpecification a markup:ReferencedPublication ;
+    rdfs:label "GZIP Compressed Data Format Specification"@en ;
+    rdfs:comment "T2. RFC 1950 cites Deutsch's undated FTP gzip specification. That string is not version 4.3, May 1996. Not an import. A gzip member is not a subclass of a zlib stream."@en ;
+    cit:citedEdition "Deutsch, L.P., \"GZIP Compressed Data Format Specification\"" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/deflate#gzip> .
+
+deflate:citedGzipDocumentationAndSources a markup:ReferencedPublication ;
+    rdfs:label "GZIP documentation and sources"@en ;
+    rdfs:comment "T2. RFC 1951 cites Gailly and Adler, GZIP documentation and sources. That string is not version 4.3, May 1996. A second gzip citation, because the bibliographic string differs from the Deutsch title."@en ;
+    cit:citedEdition "Gailly, J.-L., and Adler, M., GZIP documentation and sources" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/deflate#gzip> .
+
+deflate:citedGzipDocumentation a markup:ReferencedPublication ;
+    rdfs:label "GZIP documentation"@en ;
+    rdfs:comment "T2. RFC 1952 cites Gailly, GZIP documentation. That string is not version 4.3, May 1996, and it is not the Gailly and Adler title."@en ;
+    cit:citedEdition "Gailly, J.-L., GZIP documentation" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/deflate#gzip> .
+
+deflate:citedPngSpecification a markup:ReferencedPublication ;
+    rdfs:label "PNG (Portable Network Graphics) specification"@en ;
+    rdfs:comment "T2. RFC 1950 cites the undated Boutell FTP PNG specification. An ontology exists for the Third Edition of 24 June 2025. No zlib class is the same idea as a PNG class: the citation names PNG as a user of method 8 and shares no chunk. No owl:imports of the PNG ontology. No markup:alignsWith."@en ;
+    cit:citedEdition "Thomas Boutell, \"PNG (Portable Network Graphics) specification\"" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/png#> .
+
+# ---------------------------------------------------------------------------
+# T4. No ontology. ReferencedPublication only.
+# ---------------------------------------------------------------------------
+
+deflate:citedHuffman1952 a markup:ReferencedPublication ;
+    rdfs:label "A Method for the Construction of Minimum Redundancy Codes"@en ;
+    rdfs:comment "T4. Huffman, Proceedings of the Institute of Radio Engineers, September 1952, Volume 40, Number 9. No ontology. Code lengths stay recorded. No code class in this namespace."@en .
+
+deflate:citedZivLempel a markup:ReferencedPublication ;
+    rdfs:label "A Universal Algorithm for Sequential Data Compression"@en ;
+    rdfs:comment "T4. Ziv and Lempel, IEEE Transactions on Information Theory, Vol. 23, No. 3. The cited entry states no year. No ontology. Match distance stays recorded."@en .
+
+deflate:citedSchwartzKallick1964 a markup:ReferencedPublication ;
+    rdfs:label "Generating a canonical prefix encoding"@en ;
+    rdfs:comment "T4. Schwartz and Kallick, Comm. ACM, March 1964. No ontology."@en .
+
+deflate:citedHirschbergLelewer1990 a markup:ReferencedPublication ;
+    rdfs:label "Efficient decoding of prefix codes"@en ;
+    rdfs:comment "T4. Hirschberg and Lelewer, Comm. ACM, April 1990. No ontology."@en .
+
+deflate:citedFletcher1982 a markup:ReferencedPublication ;
+    rdfs:label "An Arithmetic Checksum for Serial Transmissions"@en ;
+    rdfs:comment "T4. Fletcher, IEEE Transactions on Communications, January 1982. No ontology. No checksum class in this namespace."@en .
+
+deflate:citedItuTX224 a markup:ReferencedPublication ;
+    rdfs:label "ITU-T Recommendation X.224, Annex D"@en ;
+    rdfs:comment "T4. ITU-T Recommendation X.224, Annex D, November 1993. The references section of RFC 1950 also says ITU-T X.244 is the same as ISO 8073, and the data-format clause names the checksum as ITU-T X.224 / ISO 8073. No ontology. No checksum class in this namespace."@en .
+
+deflate:citedIso8859 a markup:ReferencedPublication ;
+    rdfs:label "ISO 8859-1:1987"@en ;
+    rdfs:comment "T4. ISO 8859-1:1987, Latin alphabet No. 1. No ontology. File names and comments stay recorded character sequences. No character class in this namespace."@en .
+
+deflate:citedIso3309 a markup:ReferencedPublication ;
+    rdfs:label "ISO 3309"@en ;
+    rdfs:comment "T4. ISO 3309, undated in the RFC 1952 references section. No ontology. CRC-32 stays recorded. No checksum class in this namespace."@en .
+
+deflate:citedItuTV42 a markup:ReferencedPublication ;
+    rdfs:label "ITU-T recommendation V.42"@en ;
+    rdfs:comment "T4. ITU-T recommendation V.42, undated in the RFC 1952 references section. No ontology. CRC-32 stays recorded."@en .
+
+deflate:citedSarwate a markup:ReferencedPublication ;
+    rdfs:label "Computation of Cyclic Redundancy Checks via Table Look-Up"@en ;
+    rdfs:comment "T4. Sarwate, Communications of the ACM, 31(8). No ontology. No checksum class in this namespace."@en .
+
+deflate:citedSchwaderer1985 a markup:ReferencedPublication ;
+    rdfs:label "CRC Calculation"@en ;
+    rdfs:comment "T4. Schwaderer, PC Tech Journal, April 1985, as the references section dates it April 85. No ontology."@en .
+
+deflate:citedRocksoftCrc a markup:ReferencedPublication ;
+    rdfs:label "Rocksoft CRC notes"@en ;
+    rdfs:comment "T4. The Rocksoft crc_v3.txt notes named by the RFC 1952 references section. No ontology. No checksum class in this namespace."@en .
