@@ -1,0 +1,35 @@
+machine RangeAccept_flag /* Superposition refinement. phase is retained. tookValue records that a full-range value was accepted. The gluing invariant is phase = accepted exactly when tookValue is TRUE. The range guard is unchanged. */
+
+refines RangeAccept
+
+sees RangePhase
+
+variables
+  phase /* Retained from RangeAccept. */
+  tookValue /* A full-range value was accepted. Not a numeric table. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_took tookValue∈BOOL
+  @glue phase=accepted⇔tookValue=TRUE /* Gluing invariant. Accepted is exactly a completed acceptance. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_took tookValue ≔ FALSE
+  end
+
+  event accept /* Same range guard as the abstract event, and record the acceptance. */
+  refines accept
+  any value
+  where
+  @grd_phase phase=pending
+  @grd_value value∈Value
+  @grd_range value∈fullRange
+  then
+  @act_phase phase ≔ accepted
+  @act_took tookValue ≔ TRUE
+  end
+
+end

@@ -1,0 +1,27 @@
+machine RangeAccept /* Abstract machine for RFC 1951 clause 3.3. accept takes a value in the full range. No event accepts a value outside fullRange. A compressor's narrower range is not a variable of this machine. */
+
+sees RangePhase
+
+variables
+  phase /* Whether a full-range value has been accepted. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event accept /* Accept a value in the full range. Clause 3.3. A value outside that range has no event. */
+  any value
+  where
+  @grd_phase phase=pending
+  @grd_value value∈Value
+  @grd_range value∈fullRange
+  then
+  @act_phase phase ≔ accepted
+  end
+
+end

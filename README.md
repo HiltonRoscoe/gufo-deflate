@@ -38,7 +38,20 @@ Bit packing, Huffman lengths, length and distance tables, Adler-32, CRC-32, and 
 
 ## Event-B
 
-The source form for an Event-B model in this family is Camille text. This repository does not add one. The clauses that remain after the type taxonomy are integer functions: bit packing, Huffman lengths, length and distance tables, Adler-32, CRC-32, and sizes modulo 2^32. The family's Event-B fragment has no integer operators, so those functions are not a Camille machine. There is no Rodin project and no `eventb.yml`.
+Read with `skills/eventb-spec-reading/SKILL.md` against RFC 1951, RFC 1950, and RFC 1952, May 1996, in `references/`. No erratum is in force. The source is Camille text. Rodin saves are not committed.
+
+The closure document for clauses 1951-2, 1951-3.2.3, and 1951-3.3 is `https://hiltonroscoe.com/ns/gufo/deflate#deflate`. It imports the spine, which imports gUFO and markup. The closure document for clause 1950-2.3 is `https://hiltonroscoe.com/ns/gufo/deflate#zlib`. The closure document for clauses 1952-2.2 and 1952-2.3.1.2 is `https://hiltonroscoe.com/ns/gufo/deflate#gzip`. Each wrapper module imports the spine only. Neither imports the block module, so `deflate:DataSet` is not a carrier for a wrapper sentence. `ontology/references.ttl` records citations and is not an import.
+
+Four developments:
+
+- `eventb/block-finish/` takes the last block of a data set. A block that is not final has no event.
+- `eventb/range-accept/` accepts a distance, length, or block size in the full range. A value outside that range has no event.
+- `eventb/zlib-error/` gives the error indication clause 1950-2.3 requires for a stream in the failed subset.
+- `eventb/gzip-error/` gives the error indication clause 1952-2.3.1.2 requires for a member in the failed subset.
+
+Each development is one context, one abstract machine, and one concrete machine that refines it. The concrete machine adds a flag. The gluing invariant is the only link the refinement adds. No reasoned module imports `https://hiltonroscoe.com/ns/gufo/eventb-coverage#`.
+
+The fragment has no integer or bit operators. Bit packing, Huffman lengths, length and distance tables, Adler-32, CRC-32, and sizes modulo 2^32 are recorded in `eventb/readings-coverage.ttl`. A clause whose leaf has no `cov:addressedBy` and no class with that clause number has no closure document and is recorded there. Classification and shape stay in the OWL modules.
 
 ## Layout
 
@@ -59,8 +72,14 @@ ontology/extracted-manifest.txt
 ontology/provisions.tsv        empty: the 1996 texts do not use the uppercase RFC 2119 words
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map, and the reference rows
+eventb/block-finish/           Camille text for the last block
+eventb/range-accept/           Camille text for full-range acceptance
+eventb/zlib-error/             Camille text for the zlib error indication
+eventb/gzip-error/             Camille text for the gzip error indication
+eventb/*-coverage.ttl          Event-B coverage rows, not loaded by the reasoner
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
+skills/eventb-spec-reading/
 ci/gate.ps1
 ```
 

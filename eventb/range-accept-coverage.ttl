@@ -1,0 +1,79 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Full-range acceptance. Not part of the reasoned ontology.
+# This document imports the coverage vocabulary and does not import the deflate module.
+
+<https://hiltonroscoe.com/ns/gufo/deflate#range-accept-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "DEFLATE range-acceptance Event-B coverage"@en ;
+    rdfs:comment "RFC 1951 clause 3.3. A decompressor accepts every value in the full range. The development is eventb/range-accept/."@en .
+
+deflate:EventB-value-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RangePhase.buc" ;
+    ebcov:rodinElement "Value" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the value parameter is drawn from this set. Machine state. carrier: none. Distances, lengths, and block sizes are not a gUFO class and not an OWL enumeration."@en ;
+    rdfs:label "range value set"@en .
+
+deflate:EventB-full-range a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RangePhase.buc" ;
+    ebcov:rodinElement "fullRange" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: value∈fullRange. Machine state. carrier: none. The subset is not deflate:FullRangeAcceptance and not an OWL enumeration. The numeric tables are not a formula of this context. The constraint class stays in the deflate module."@en ;
+    rdfs:label "full-range subset"@en .
+
+deflate:EventB-range-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RangePhase.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or accepted. Machine state. carrier: none. pending and accepted are not a gUFO class and not an OWL enumeration."@en ;
+    rdfs:label "range phase"@en .
+
+deflate:EventB-accept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "RangeAccept.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "value∈Value" ;
+    ebcov:guard "value∈fullRange" ;
+    ebcov:action "phase ≔ accepted" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending and value∈fullRange, then phase ≔ accepted. Clause 3.3 requires a decompressor to accept every distance, length, and block size the format defines, including a block of any size. A value outside fullRange has no accepting event. The distances are not a gUFO class. The deflate module declares no event class for that acceptance, and this machine does not add one."@en ;
+    rdfs:label "accept a full-range value"@en .
+
+deflate:EventB-accept-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RangeAccept_flag.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:refines "accept" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "value∈Value" ;
+    ebcov:guard "value∈fullRange" ;
+    ebcov:action "phase ≔ accepted" ;
+    ebcov:action "tookValue ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending and value∈fullRange, then phase ≔ accepted and tookValue ≔ TRUE. The concrete accept refines the abstract accept and raises the flag. The range guard is not weakened."@en ;
+    rdfs:label "accept a full-range value, flag"@en .
+
+deflate:EventB-accept-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RangeAccept_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=accepted exactly when tookValue is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "acceptance gluing invariant"@en .
+
+deflate:EventB-took-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1951-3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RangeAccept_flag.bum" ;
+    ebcov:rodinElement "tookValue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: tookValue records a completed acceptance. Machine state. carrier: none. The flag is not a gUFO class."@en ;
+    rdfs:label "tookValue flag"@en .

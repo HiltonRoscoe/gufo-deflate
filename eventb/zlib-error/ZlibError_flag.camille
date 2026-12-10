@@ -1,0 +1,35 @@
+machine ZlibError_flag /* Superposition. phase is retained. indicated is new. The gluing invariant is phase = rejected exactly when indicated is TRUE. The failed guard is unchanged. */
+
+refines ZlibError
+
+sees ZlibDecision
+
+variables
+  phase /* Retained from ZlibError. */
+  indicated /* An error indication was given. Not the violation class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_indicated indicated∈BOOL
+  @glue phase=rejected⇔indicated=TRUE /* Gluing invariant. The flag is the concrete view of the indication. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ presented
+  @init_indicated indicated ≔ FALSE
+  end
+
+  event indicate /* Same failed guard as the abstract indication. Sets the flag. */
+  refines indicate
+  any stream
+  where
+  @grd_phase phase=presented
+  @grd_stream stream∈ZlibStream
+  @grd_failed stream∈failed
+  then
+  @act_phase phase ≔ rejected
+  @act_indicated indicated ≔ TRUE
+  end
+
+end

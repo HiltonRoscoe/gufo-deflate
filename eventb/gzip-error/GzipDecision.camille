@@ -1,0 +1,16 @@
+context GzipDecision /* Shallow context for RFC 1952 clause 2.3.1.2. GzipMember is the set of deflate:GzipMember individuals. failed is the subset whose identification, method, or reserved-bit check does not hold. Phase is machine state. Those checks are not formulas of this context. */
+
+sets
+  GzipMember /* Individuals of a gzip member. The class stays in the gzip module. */
+  Phase /* presented or rejected. Not an OWL class. */
+
+constants
+  failed /* Members for which clause 2.3.1.2 requires an error indication. */
+  presented
+  rejected
+
+axioms
+  @failedSubset failed⊆GzipMember /* The indication guard quantifies over this subset and adds no member outside it. */
+  @phases partition(Phase,{presented},{rejected}) /* The two phases are distinct and exhaust Phase. */
+
+end

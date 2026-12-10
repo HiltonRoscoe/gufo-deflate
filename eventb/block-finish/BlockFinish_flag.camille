@@ -1,0 +1,35 @@
+machine BlockFinish_flag /* Superposition refinement. phase is retained. ended records that the last block was taken. The gluing invariant is phase = finished exactly when ended is TRUE. The final-block guard is unchanged. */
+
+refines BlockFinish
+
+sees BlockPhase
+
+variables
+  phase /* Retained from BlockFinish. */
+  ended /* The last block was taken. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_ended ended∈BOOL
+  @glue phase=finished⇔ended=TRUE /* Gluing invariant. Finished is exactly a completed data set. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ reading
+  @init_ended ended ≔ FALSE
+  end
+
+  event finish /* Same final-block guard as the abstract event, and record the end. */
+  refines finish
+  any block
+  where
+  @grd_phase phase=reading
+  @grd_block block∈Block
+  @grd_final block∈finalBlock
+  then
+  @act_phase phase ≔ finished
+  @act_ended ended ≔ TRUE
+  end
+
+end

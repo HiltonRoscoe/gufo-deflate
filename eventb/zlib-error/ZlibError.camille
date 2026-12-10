@@ -1,0 +1,27 @@
+machine ZlibError /* Abstract machine for RFC 1950 clause 2.3. indicate gives an error indication for a stream in failed. A stream outside failed has no event. The stream individual is unchanged. */
+
+sees ZlibDecision
+
+variables
+  phase /* Whether the presented stream has been rejected. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ presented
+  end
+
+  event indicate /* Error indication for a failed check. Clause 2.3. A stream outside failed has no event. */
+  any stream
+  where
+  @grd_phase phase=presented
+  @grd_stream stream∈ZlibStream
+  @grd_failed stream∈failed
+  then
+  @act_phase phase ≔ rejected
+  end
+
+end

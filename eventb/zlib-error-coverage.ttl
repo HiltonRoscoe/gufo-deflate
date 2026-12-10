@@ -1,0 +1,85 @@
+@prefix deflate: <https://hiltonroscoe.com/ns/gufo/deflate#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Zlib error indication. Not part of the reasoned ontology.
+# This document imports the coverage vocabulary and does not import the zlib module.
+# The zlib module imports the spine only. It does not import the deflate block module.
+
+<https://hiltonroscoe.com/ns/gufo/deflate#zlib-error-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "zlib error-indication Event-B coverage"@en ;
+    rdfs:comment "RFC 1950 clause 2.3. A failed check produces an error indication. The development is eventb/zlib-error/."@en .
+
+deflate:EventB-zlib-stream a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.3" ;
+    ebcov:status "context" ;
+    ebcov:subject deflate:ZlibStream ;
+    ebcov:rodinComponent "ZlibDecision.buc" ;
+    ebcov:rodinElement "ZlibStream" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#ZlibStream; class: Transition; claim: the stream parameter is drawn from this set. Carrier set of the streams a decompressor is offered. The class stays in the zlib module."@en ;
+    rdfs:label "zlib stream carrier set"@en .
+
+deflate:EventB-zlib-failed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.3" ;
+    ebcov:status "context" ;
+    ebcov:subject deflate:ZlibStream ;
+    ebcov:rodinComponent "ZlibDecision.buc" ;
+    ebcov:rodinElement "failed" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#ZlibStream; class: Transition; claim: stream∈failed. Subset of streams whose header, method, dictionary, or checksum check does not hold. The comparisons that decide membership are not formulas of this context."@en ;
+    rdfs:label "zlib failed subset"@en .
+
+deflate:EventB-zlib-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ZlibDecision.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is presented or rejected. Machine state. carrier: none. presented and rejected are not a gUFO class and not an OWL enumeration."@en ;
+    rdfs:label "zlib indication phase"@en .
+
+deflate:EventB-zlib-indicate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject deflate:ZlibStream ;
+    ebcov:rodinComponent "ZlibError.bum" ;
+    ebcov:rodinElement "indicate" ;
+    ebcov:guard "phase=presented" ;
+    ebcov:guard "stream∈ZlibStream" ;
+    ebcov:guard "stream∈failed" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#ZlibStream; class: Transition; claim: phase=presented and stream∈failed, then phase ≔ rejected. Clause 2.3 requires an error indication when the header check fails, when the method is not the deflate method, when the checksum does not match, or when a preset dictionary is named and is not known. A stream outside failed has no indication event. The zlib module declares no event class for that indication, and this machine does not add one. The stream stays distinct from deflate:ZlibCheckViolation."@en ;
+    rdfs:label "zlib error indication"@en .
+
+deflate:EventB-zlib-indicate-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject deflate:ZlibStream ;
+    ebcov:rodinComponent "ZlibError_flag.bum" ;
+    ebcov:rodinElement "indicate" ;
+    ebcov:refines "indicate" ;
+    ebcov:guard "phase=presented" ;
+    ebcov:guard "stream∈ZlibStream" ;
+    ebcov:guard "stream∈failed" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:action "indicated ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#ZlibStream; class: Transition; claim: phase=presented and stream∈failed, then phase ≔ rejected and indicated ≔ TRUE. The concrete indication refines the abstract indication and raises the flag. The failed guard is not weakened."@en ;
+    rdfs:label "zlib error indication, flag"@en .
+
+deflate:EventB-zlib-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject deflate:ZlibStream ;
+    ebcov:rodinComponent "ZlibError_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/deflate#ZlibStream; class: Transition; claim: phase=rejected exactly when indicated is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "zlib gluing invariant"@en .
+
+deflate:EventB-zlib-indicated a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1950-2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ZlibError_flag.bum" ;
+    ebcov:rodinElement "indicated" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: indicated records that an error indication was given. Machine state. carrier: none. The flag is not deflate:ZlibCheckViolation."@en ;
+    rdfs:label "zlib indicated flag"@en .
